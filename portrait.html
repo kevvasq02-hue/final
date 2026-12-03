@@ -9,56 +9,67 @@
   <link rel="stylesheet" href="frame.css">
 </head>
 <body class="art-frame portrait-frame">
-    <div class="frame-strip frame-strip-top" aria-hidden="true">
-      <span><img src="images/borders/strip.png" alt=""></span>
-      <span><img src="images/borders/strip.png" alt=""></span>
-      <span><img src="images/borders/strip.png" alt=""></span>
-    </div>
-    <div class="frame-strip frame-strip-bottom" aria-hidden="true">
-      <span><img src="images/borders/strip.png" alt=""></span>
-      <span><img src="images/borders/strip.png" alt=""></span>
-      <span><img src="images/borders/strip.png" alt=""></span>
-    </div>
-    <div class="frame-strip frame-strip-side frame-strip-left" aria-hidden="true">
-      <span><img src="images/borders/strip.png" alt=""></span>
-      <span><img src="images/borders/strip.png" alt=""></span>
-      <span><img src="images/borders/strip.png" alt=""></span>
-      <span><img src="images/borders/strip.png" alt=""></span>
-    </div>
-    <div class="frame-strip frame-strip-side frame-strip-right" aria-hidden="true">
-      <span><img src="images/borders/strip.png" alt=""></span>
-      <span><img src="images/borders/strip.png" alt=""></span>
-      <span><img src="images/borders/strip.png" alt=""></span>
-      <span><img src="images/borders/strip.png" alt=""></span>
-    </div>
+    <span class="frame-strip frame-strip-top" aria-hidden="true"></span>
+    <span class="frame-strip frame-strip-bottom" aria-hidden="true"></span>
+    <span class="frame-strip frame-strip-left" aria-hidden="true"></span>
+    <span class="frame-strip frame-strip-right" aria-hidden="true"></span>
   <header class="site-bar artwork-nav page-width">
     <nav aria-label="Exhibition">
       <a class="selected-type" href="exhibit.html#selected">Back to selected work</a>
     </nav>
   </header>
 
+  <section id="work-pending" class="pending-work page-width" aria-labelledby="pending-title" tabindex="-1">
+    <h1 id="pending-title">Artwork not added yet</h1>
+  </section>
+
   <main class="artwork page-width">
     <header class="artwork-label">
-      <p class="eyebrow artwork-status">Painting in progress</p>
-      <h1>Portrait study</h1>
       <p class="artwork-artist">Kevin Vasquez</p>
-      <p>Follow the diagonal bands behind the figure down to the hand at the table. Against the rust-colored ground, a few pale strokes carry the weight of the fingers.</p>
+      <h1 aria-label="Portrait study"><span class="warp-word"><span class="warped-lettering warp-back">Por</span><span class="warped-lettering">trait</span></span> <span class="warp-word"><span class="warped-lettering">stu</span><span class="warped-lettering warp-drop">dy</span></span></h1>
+      <p>2026</p>
+      <dl class="artwork-medium">
+        <dt>Medium</dt>
+        <dd>Oil</dd>
+      </dl>
+      <p class="artwork-statement">Follow the diagonal bands behind the figure down to the hand at the table. Against the rust-colored ground, a few pale strokes carry the weight of the fingers.</p>
+      <a class="hand-study-link" href="#hand-study"><span class="look-asterisk" aria-hidden="true">*</span> Look closer at the hand</a>
     </header>
 
     <figure class="painting-mat">
-      <img class="painting" width="1080" height="1360" src="images/portrait-study.jpg"
-           alt="Painted portrait of a man with glasses leaning over a table. Warm browns and rust reds frame the pale strokes of his hand.">
+      <div class="painting-view">
+        <img class="painting" width="1080" height="1360" src="images/portrait-study.jpg"
+             alt="Painted portrait of a man with glasses leaning over a table. Warm browns and rust reds frame the pale strokes of his hand.">
+        <a class="hand-marker" href="#hand-study" aria-label="Look closer at the marked hand"><span aria-hidden="true">*</span></a>
+      </div>
     </figure>
 
-    <details class="artwork-detail">
-      <summary>Look closer at the hand</summary>
-      <figure>
-        <div class="hand-crop">
-          <img src="images/portrait-study.jpg" alt="Close-up of the pale strokes defining the fingers against the rust-colored table.">
-        </div>
-        <figcaption>The light strokes give the fingers weight. I’m still deciding which edges to soften where the hand meets the table.</figcaption>
-      </figure>
-    </details>
+    <section id="hand-study" class="hand-study patterned-divider" aria-labelledby="hand-study-title" tabindex="-1">
+      <span class="frame-strip frame-strip-top" aria-hidden="true"></span>
+      <header>
+        <h2 id="hand-study-title">Still working on the <span class="warped-lettering warp-drop">hand</span></h2>
+        <p>The pale strokes give the fingers weight. I’m still deciding which edges to soften where the hand meets the table.</p>
+      </header>
+
+      <div class="study-passes">
+        <figure class="study-pass">
+          <figcaption>Current pass</figcaption>
+          <div class="hand-crop">
+            <img src="images/portrait-study.jpg" alt="Close-up of the pale strokes defining the fingers against the rust-colored table.">
+          </div>
+        </figure>
+        <figure class="study-pass">
+          <figcaption>Next pass <span>Soften the edges around the fingers.</span></figcaption>
+          <div class="study-pass-open" aria-hidden="true">
+            <span class="frame-strip frame-strip-top" aria-hidden="true"></span>
+            <span class="frame-strip frame-strip-bottom" aria-hidden="true"></span>
+            <span class="frame-strip frame-strip-left" aria-hidden="true"></span>
+            <span class="frame-strip frame-strip-right" aria-hidden="true"></span>
+          </div>
+        </figure>
+      </div>
+      <span class="frame-strip frame-strip-bottom" aria-hidden="true"></span>
+    </section>
   </main>
 </body>
 </html>

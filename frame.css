@@ -1,8 +1,10 @@
 /* Four corners scale together. The trim fits between them. */
 .art-frame {
   --corner: clamp(44px, 13vw, 112px);
-  --frame-inset: clamp(5px, 1.2vw, 16px);
-  --side-trim: clamp(7px, 1.8vw, 22px);
+  --frame-inset: clamp(9px, 2vw, 28px);
+  --trim: clamp(8px, 1.35vw, 22px);
+  --rail-inset: calc(var(--frame-inset) + var(--corner) * .06);
+  --rail-end: calc(var(--frame-inset) + var(--corner) * .88);
   position: relative;
   background-image:
     url("images/borders/top-left.png"),
@@ -18,82 +20,68 @@
     right var(--frame-inset) bottom var(--frame-inset);
 }
 
+/* One thickness and one repeat size for all four edges. */
 .frame-strip {
   position: absolute;
-  display: flex;
+  overflow: hidden;
   pointer-events: none;
 }
 
 .frame-strip-top, .frame-strip-bottom {
-  inset-inline: calc(var(--frame-inset) + var(--corner) * .88);
+  inset-inline: var(--rail-end);
+  height: var(--trim);
 }
 
-.frame-strip-top { top: calc(var(--frame-inset) + var(--corner) * .06); }
-.frame-strip-bottom { bottom: calc(var(--frame-inset) + var(--corner) * .06); }
+.frame-strip-top { top: var(--rail-inset); }
+.frame-strip-bottom { bottom: var(--rail-inset); }
 
-/* Clip the uneven transparent margins of the 800 × 180 PNG.
-   The visible artwork spans x=7–748 and y=27–154. */
-.frame-strip span {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  overflow: hidden;
-}
-
-/* Double the aspect ratio and halve the height cap to keep the span. */
-.frame-strip-top span, .frame-strip-bottom span {
-  aspect-ratio: 1482 / 127;
-  max-height: clamp(12px, 2.75vw, 44px);
-}
-
-.frame-strip img {
-  display: block;
-  position: absolute;
-  width: 107.96%;
-  height: 141.73%;
-  left: -.945%;
-  top: -21.26%;
-}
-
-/* The sides use the same cropped strip, turned toward the frame. */
-.frame-strip-side {
-  inset-block: calc(var(--frame-inset) + var(--corner) * .88);
-  width: var(--side-trim);
-  flex-direction: column;
-}
-
-.frame-strip-left { left: calc(var(--frame-inset) + var(--corner) * .06); }
-.frame-strip-right { right: calc(var(--frame-inset) + var(--corner) * .06); }
-
-.frame-strip-side span {
-  min-height: 0;
+.frame-strip-left, .frame-strip-right {
+  inset-block: var(--rail-end);
+  width: var(--trim);
   container-type: size;
 }
 
-.frame-strip-side img {
-  width: 107.96cqh;
-  height: 141.73cqw;
-  top: 50%;
-  left: 50%;
-  transform-origin: top left;
-  transform: rotate(90deg) translate(-47.1875%, -50.2778%);
+.frame-strip-left { left: var(--rail-inset); }
+.frame-strip-right { right: var(--rail-inset); }
+
+.frame-strip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("images/borders/strip.png");
+  background-repeat: round no-repeat;
+  background-size: calc(var(--trim) * 6.3) calc(var(--trim) * 1.4173);
+  background-position: center 50.94%;
 }
 
-.frame-strip-right img {
-  transform: rotate(-90deg) translate(-47.1875%, -50.2778%);
+.frame-strip-left::before, .frame-strip-right::before {
+  inset: 50% auto auto 50%;
+  width: 100cqh;
+  height: 100cqw;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.frame-strip-right::before {
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+@media (max-width: 650px) {
+  .art-frame .page-width {
+    width: calc(100% - 2 * (var(--rail-inset) + var(--trim) + 8px));
+  }
 }
 
 .entrance.art-frame,
 .selected-work.art-frame {
-  padding-block: calc(var(--corner) + 12px);
+  padding-block: calc(var(--corner) + var(--frame-inset));
 }
 
 .exhibit-opening {
-  padding-block: calc(var(--corner) * .72 + 12px);
+  padding-block: calc(var(--corner) * .72 + var(--frame-inset));
 }
 
 .portrait-frame {
-  padding-block: calc(var(--corner) + 12px);
+  padding-block: calc(var(--corner) + var(--frame-inset));
   min-height: 100svh;
   box-sizing: border-box;
 }
@@ -105,14 +93,6 @@ a[href], button {
 a[href]:hover, a[href]:focus-visible,
 button:hover, button:focus-visible {
   text-shadow: 0 0 4px rgb(115 25 55), 0 0 10px rgb(115 25 55);
-}
-
-@media (max-width: 800px) {
-  .frame-strip:not(.frame-strip-side) span:nth-child(3) { display: none; }
-}
-
-@media (max-width: 480px) {
-  .frame-strip:not(.frame-strip-side) span:nth-child(2) { display: none; }
 }
 
 /* Center the Selected work link at the top of the exhibit. */
@@ -136,4 +116,78 @@ summary:hover, summary:focus-visible {
 a:focus-visible, summary:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
+}
+
+/* Interrupt selected lengths of trim without moving the corners. */
+.entrance > .frame-strip-top::before,
+.exhibit-opening > .frame-strip-right::before,
+.selected-work > .frame-strip-bottom::before,
+.portrait-frame > .frame-strip-left::before {
+  clip-path: polygon(
+    0 0, 42% 0, 41% 30%, 43% 53%, 42% 100%,
+    49% 100%, 50% 58%, 48% 32%, 49% 0, 100% 0,
+    100% 100%, 0 100%
+  );
+}
+
+.entrance > .frame-strip-left::before,
+.exhibit-opening > .frame-strip-top::before,
+.portrait-frame > .frame-strip-bottom::before {
+  clip-path: polygon(
+    0 0, 100% 0, 100% 100%, 68% 100%,
+    69% 67%, 67% 42%, 68% 0, 66% 0,
+    65% 43%, 67% 68%, 66% 100%, 0 100%
+  );
+}
+
+/* A small shift in the display lettering echoes the interrupted frame. */
+.warped-lettering {
+  display: inline-block;
+  color: inherit;
+  transform: translateY(.045em) rotate(3deg);
+  transform-origin: left center;
+}
+
+.warped-script {
+  transform: translateY(.025em) rotate(2deg);
+}
+
+/* Reuse the frame artwork for the smaller horizontal dividers. */
+.patterned-divider {
+  --trim: clamp(5px, .7vw, 9px);
+  --rail-inset: 0px;
+  --rail-end: 0px;
+  position: relative;
+  padding-block: calc(var(--trim) + .8rem);
+}
+
+.warp-back {
+  transform: translateY(-.065em) rotate(-5deg);
+}
+
+.warp-lift {
+  transform: translateY(-.055em) rotate(-4deg);
+}
+
+
+/* Let the end of a word drop without splitting it across lines. */
+.warp-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.warp-drop {
+  transform: translate(.015em, .2em) rotate(12deg);
+}
+
+.selected-nav-link .warp-drop {
+  transform: translate(.025em, .12em) rotate(8deg);
+}
+
+.entrance-title h1 .script,
+.exhibit-title .script,
+.collection-header h2,
+.artwork-label h1,
+.hand-study h2 {
+  padding-bottom: .2em;
 }
