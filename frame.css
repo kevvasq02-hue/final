@@ -1,0 +1,139 @@
+/* Four corners scale together. The trim fits between them. */
+.art-frame {
+  --corner: clamp(44px, 13vw, 112px);
+  --frame-inset: clamp(5px, 1.2vw, 16px);
+  --side-trim: clamp(7px, 1.8vw, 22px);
+  position: relative;
+  background-image:
+    url("images/borders/top-left.png"),
+    url("images/borders/top-right.png"),
+    url("images/borders/bottom-left.png"),
+    url("images/borders/bottom-right.png");
+  background-repeat: no-repeat;
+  background-size: var(--corner) var(--corner);
+  background-position:
+    left var(--frame-inset) top var(--frame-inset),
+    right var(--frame-inset) top var(--frame-inset),
+    left var(--frame-inset) bottom var(--frame-inset),
+    right var(--frame-inset) bottom var(--frame-inset);
+}
+
+.frame-strip {
+  position: absolute;
+  display: flex;
+  pointer-events: none;
+}
+
+.frame-strip-top, .frame-strip-bottom {
+  inset-inline: calc(var(--frame-inset) + var(--corner) * .88);
+}
+
+.frame-strip-top { top: calc(var(--frame-inset) + var(--corner) * .06); }
+.frame-strip-bottom { bottom: calc(var(--frame-inset) + var(--corner) * .06); }
+
+/* Clip the uneven transparent margins of the 800 × 180 PNG.
+   The visible artwork spans x=7–748 and y=27–154. */
+.frame-strip span {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Double the aspect ratio and halve the height cap to keep the span. */
+.frame-strip-top span, .frame-strip-bottom span {
+  aspect-ratio: 1482 / 127;
+  max-height: clamp(12px, 2.75vw, 44px);
+}
+
+.frame-strip img {
+  display: block;
+  position: absolute;
+  width: 107.96%;
+  height: 141.73%;
+  left: -.945%;
+  top: -21.26%;
+}
+
+/* The sides use the same cropped strip, turned toward the frame. */
+.frame-strip-side {
+  inset-block: calc(var(--frame-inset) + var(--corner) * .88);
+  width: var(--side-trim);
+  flex-direction: column;
+}
+
+.frame-strip-left { left: calc(var(--frame-inset) + var(--corner) * .06); }
+.frame-strip-right { right: calc(var(--frame-inset) + var(--corner) * .06); }
+
+.frame-strip-side span {
+  min-height: 0;
+  container-type: size;
+}
+
+.frame-strip-side img {
+  width: 107.96cqh;
+  height: 141.73cqw;
+  top: 50%;
+  left: 50%;
+  transform-origin: top left;
+  transform: rotate(90deg) translate(-47.1875%, -50.2778%);
+}
+
+.frame-strip-right img {
+  transform: rotate(-90deg) translate(-47.1875%, -50.2778%);
+}
+
+.entrance.art-frame,
+.selected-work.art-frame {
+  padding-block: calc(var(--corner) + 12px);
+}
+
+.exhibit-opening {
+  padding-block: calc(var(--corner) * .72 + 12px);
+}
+
+.portrait-frame {
+  padding-block: calc(var(--corner) + 12px);
+  min-height: 100svh;
+  box-sizing: border-box;
+}
+
+a[href], button {
+  text-shadow: 0 0 5px rgb(115 25 55 / 50%);
+}
+
+a[href]:hover, a[href]:focus-visible,
+button:hover, button:focus-visible {
+  text-shadow: 0 0 4px rgb(115 25 55), 0 0 10px rgb(115 25 55);
+}
+
+@media (max-width: 800px) {
+  .frame-strip:not(.frame-strip-side) span:nth-child(3) { display: none; }
+}
+
+@media (max-width: 480px) {
+  .frame-strip:not(.frame-strip-side) span:nth-child(2) { display: none; }
+}
+
+/* Center the Selected work link at the top of the exhibit. */
+.exhibit-opening .site-bar {
+  justify-content: center;
+}
+
+/* Underlines keep links and detail controls identifiable on touchscreens. */
+a[href], .site-bar a[href], a.quiet-link, summary {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+summary {
+  cursor: pointer;
+  color: #461212;
+  text-shadow: 0 0 5px rgb(115 25 55 / 50%);
+}
+summary:hover, summary:focus-visible {
+  text-shadow: 0 0 4px rgb(115 25 55), 0 0 10px rgb(115 25 55);
+}
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}

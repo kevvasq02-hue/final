@@ -4,19 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="frame.css">
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <title>Exhibition · Unfinished / In Progress</title>
 </head>
 <body>
+    <main>
+    <div class="art-frame exhibit-opening">
+    <div class="frame-strip frame-strip-top" aria-hidden="true">
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+    </div>
+    <div class="frame-strip frame-strip-bottom" aria-hidden="true">
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+    </div>
+    <div class="frame-strip frame-strip-side frame-strip-left" aria-hidden="true">
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+    </div>
+    <div class="frame-strip frame-strip-side frame-strip-right" aria-hidden="true">
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+    </div>
   <header class="site-bar page-width">
-    <span class="header-ornament" aria-hidden="true"><i></i><i></i><i></i></span>
     
     <nav aria-label="Exhibition">
-      <a class="selected-type" href="#selected"><span><span class="flow-word">Selected</span> <span class="flow-word">work</span></span></a>
+      <a class="selected-type" href="#selected">Selected work</a>
     </nav>
   </header>
 
-  <main>
     <section class="gallery-intro page-width" aria-labelledby="show-title">
       <div>
         <h1 id="show-title" class="exhibit-title">
@@ -36,13 +59,43 @@
       </figure>
     </section>
 
-    <section id="selected" class="selected-work scroll-words" aria-labelledby="work-title">
+    </div>
+
+    <section id="selected" class="selected-work scroll-words art-frame" aria-labelledby="work-title">
+    <div class="frame-strip frame-strip-top" aria-hidden="true">
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+    </div>
+    <div class="frame-strip frame-strip-bottom" aria-hidden="true">
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+    </div>
+    <div class="frame-strip frame-strip-side frame-strip-left" aria-hidden="true">
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+    </div>
+    <div class="frame-strip frame-strip-side frame-strip-right" aria-hidden="true">
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+      <span><img src="images/borders/strip.png" alt=""></span>
+    </div>
       <div class="page-width">
-        <p class="eyebrow selected-type"><span class="flow-word">Selected</span> <span class="flow-word">work</span></p>
+        <p class="eyebrow selected-type">Selected work</p>
         <h2 id="work-title" class="gather"><span class="flow-word">Portrait</span> <span class="flow-word">study</span></h2>
         <div class="work-entry">
-          <p><span class="flow-word">Painting</span> <span class="flow-word">in</span> <span class="flow-word">progress</span></p>
-          <a class="open-work" href="portrait.html"><span><span class="flow-word">Open</span> <span class="flow-word">work</span></span></a>
+          <div class="process-note">
+            <h3>Still working on the hand</h3>
+            <p>A few pale strokes give the fingers weight against the rust-colored table. I’m still deciding how much of the hand to define and where its edges can blend into the background.</p>
+          </div>
+          <a class="study-preview" href="portrait.html">
+            <img src="images/portrait-study.jpg" width="1080" height="1360" alt="">
+            <span>View portrait study</span>
+          </a>
         </div>
       </div>
     </section>
