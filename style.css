@@ -7,36 +7,18 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Exhibit Bitmap"; src: url("fonts/exhibit-bitmap.ttf") format("truetype"); font-display: swap;
-}
-@font-face {
-  font-family: "Exhibit Small Caps"; src: url("fonts/lmromancaps10-regular.otf") format("opentype"); font-display: swap;
-}
-@font-face {
-  font-family: "Exhibit Italic"; src: url("fonts/lmroman12-italic.otf") format("opentype"); font-style: italic; font-display: swap;
-}
-
 /* 1. Gallery materials and shared type */
 :root {
-  --ornament-color: #390f1b;
-  --ornament-gap: 8px;
   --casablanca: "Casablanca Antique", var(--serif);
-  --study-font: "Exhibit Italic", var(--serif);
-  --pixel-font: "Exhibit Bitmap", ui-monospace, monospace;
-  --drawing-width: clamp(3.4rem, 12svh, 7.4rem);
   --hero-time: 2.8s;
   --flow-time: 1.15s;
-  --light-strength: .36;
   --paper: #ffffff;
   --mat: #ebe7da;
   --ink: #20352c;
   --muted: #454c46;
   --wine: #461212;
-  --rule: #b9b9aa;
   --serif: "Times New Roman", Times, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  --hold: 0.95s;
 }
 * { box-sizing: border-box; }
 html { color-scheme: light; background: var(--paper); }
@@ -48,11 +30,6 @@ body {
   font: 1rem/1.5 var(--sans);
 }
 a { color: inherit; text-underline-offset: .22em; }
-button, input { font: inherit; }
-a:focus-visible, button:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 5px;
-}
 h1, h2, p { margin: 0; }
 h1, h2 { font-family: var(--serif); font-weight: 400; }
 .unfinished-word {
@@ -93,13 +70,6 @@ h1, h2 { font-family: var(--serif); font-weight: 400; }
   gap: .45rem;
   text-decoration: none;
 }
-.site-bar a:hover, .quiet-link:hover { text-decoration: underline; }
-.artist-name { font-weight: 550; letter-spacing: -.025em; }
-.eyebrow {
-  font: 600 .76rem/1.5 var(--sans);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
 .quiet-link { width: fit-content; font-size: .84rem; }
 
 /* 2. A shared percentage meter. Changing the integer moves the line and number together. */
@@ -125,7 +95,6 @@ h1, h2 { font-family: var(--serif); font-weight: 400; }
   counter-reset: reading var(--reading);
   content: counter(reading) "%";
 }
-.track { height: 2px; background: var(--track-color, var(--rule)); }
 .track > span {
   display: block;
   width: calc(var(--reading) * 1%);
@@ -138,13 +107,12 @@ h1, h2 { font-family: var(--serif); font-weight: 400; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .gallery-page { scroll-behavior: smooth; }
-  .meter { animation: count-up var(--time) cubic-bezier(.22,.62,.34,1) both; }
+  .meter { animation: count-up var(--time) steps(25, end) both; }
 }
 
 /* 3. The entrance. The actual page change is in index.html. */
 .entrance-page { background: #000000; color: var(--paper); }
 .entrance {
-  --track-color: #505050;
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
@@ -154,19 +122,20 @@ h1, h2 { font-family: var(--serif); font-weight: 400; }
   padding: 2rem 1.25rem;
   text-align: center;
 }
-.boot-prompt { display: block; margin-bottom: 1.5rem; color: #d9b3ba; font: 400 1.1rem/1.2 var(--casablanca); }
 .entrance h1 { font: 400 clamp(3.25rem, 8vw, 7rem)/1.04 var(--casablanca); }
 .entrance h1 .script { display: block; color: #d47a90; margin-top: .1em; font-size: .71em; letter-spacing: -.044em; }
-.entrance-status { width: min(17.5rem, 80vw); }
+.entrance-status {
+  --time: 3.2s;
+  width: min(17.5rem, 80vw);
+}
 .entrance-status .meter-label, .entrance-status .number, .entrance-status .quiet-link { font: 400 1.1rem/1.5 var(--casablanca); }
 .entrance-status .quiet-link { margin-top: .85rem; color: #fff; }
-.entrance-status .track { height: 8px; position: relative; }
-.entrance-status .track::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 8px, #000000 8px 10px); }
-@keyframes cursor-pulse { 0%, 45% { opacity: 1; } 55%, 100% { opacity: .2; } }
-@media (prefers-reduced-motion: no-preference) {
-  .entrance-status .meter { animation-timing-function: steps(25, end); }
-  .pixel-cursor { animation: cursor-pulse 1s step-end 8; }
+.track {
+  position: relative;
+  height: 8px;
+  background: #505050;
 }
+.entrance-status .track::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 8px, #000000 8px 10px); }
 
 /* 4. The exhibition title and the artist's drawing share the opening screen. */
 .gallery-intro {
@@ -210,81 +179,41 @@ h1, h2 { font-family: var(--serif); font-weight: 400; }
 }
 
 .selected-work {
-  background: var(--mat); min-height: 79vh; min-height: 79svh; padding-block: clamp(5rem, 10vw, 9rem);
+  background: var(--mat); min-height: 79vh; min-height: 79svh;
   display: grid; align-items: center; text-align: center;
 }
-.selected-type, .selected-work .selected-type {
+.selected-type {
   font: 400 1.18rem/1.2 var(--casablanca); letter-spacing: .015em;
   color: #000; text-transform: none;
 }
-.selected-work .selected-type { font-size: clamp(1.15rem, 1.8vw, 1.55rem); }
-.gather {
-  max-width: 100%; margin: clamp(1.2rem, 3vh, 2.6rem) auto .65rem;
-  font: 400 clamp(3rem, 8.2vw, 7.3rem)/1.12 var(--casablanca); letter-spacing: -.02em;
-}
-.work-entry { display: grid; justify-items: center; gap: clamp(1.6rem, 4vh, 3.4rem); }
-.work-entry p { font: 400 1.12rem/1.5 var(--casablanca); color: var(--muted); }
-.open-work {
-  display: inline-flex; align-items: center; min-height: 44px;
-  font: 400 1.45rem/1.2 var(--casablanca); color: var(--wine);
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em;
-}
-a.open-work:hover { text-underline-offset: .37em; }
-a.open-work:active { opacity: .52; }
-@keyframes departing-ink { to { opacity: 0; } }
-@media (prefers-reduced-motion: no-preference) {
-  a.open-work { view-transition-name: catalogue-link; }
-  ::view-transition-old(catalogue-link) { animation: departing-ink .52s ease-out both; }
-  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
-    a.open-work { animation: departing-ink 1ms linear reverse both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
-  }
+
+/* 5. Words fade and rise into place. */
+.flow-word {
+  display: inline-block;
 }
 
-a.open-work:focus-visible { animation: none; opacity: 1; }
-
-/* 5. Words arrive on the entrance and gallery. Portrait copy uses normal text. */
-.scramble-echo { display: none; }
-.flow-word { display: inline-block; }
 @keyframes word-arrival {
   from { opacity: 0; transform: translateY(.38em); }
-  to { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: translateY(0); }
 }
+
 @media (prefers-reduced-motion: no-preference) {
-  :where(.entrance-page, .gallery-page) :is(.flow-word, .scramble-word) {
-    display: inline-block;
-    animation: word-arrival var(--flow-time) cubic-bezier(.19,.72,.22,1) var(--lag, 0ms) both;
+  .flow-word {
+    animation: word-arrival var(--flow-time)
+      cubic-bezier(.19, .72, .22, 1) var(--lag, 0ms) both;
   }
-  :is(.flow-word, .scramble-word):nth-child(2) { --lag: 120ms; }
-  :is(.flow-word, .scramble-word):nth-child(3) { --lag: 240ms; }
+
+  .flow-word:nth-child(2) { --lag: 120ms; }
+  .flow-word:nth-child(3) { --lag: 240ms; }
   .exhibit-title, .entrance-title h1 { --flow-time: var(--hero-time); }
   .exhibit-title .script, .entrance-title .script { --lag: 140ms; }
-  .exhibit-title .script > :nth-child(2), .entrance-title .script > :nth-child(2) { --lag: 260ms; }
 
-  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
-    .gallery-page .scroll-words :is(.selected-type, .gather, .work-entry p, .open-work) { view-timeline: --line block; }
-    .gallery-page .scroll-words :is(.flow-word, .scramble-word) {
-      animation-timeline: --line;
-      animation-duration: 1ms;
-      animation-delay: 0s;
-      animation-range: entry 0% entry 100%;
-    }
-  }
-  @supports (timeline-trigger: --line-in view() entry 0% exit 100%) and (trigger-scope: --line-in) and (animation-trigger: --line-in play-once) {
-    .gallery-page .scroll-words :is(.selected-type, .gather, .work-entry p, .open-work) {
-      timeline-trigger: --line-in view() entry 0% exit 100%;
-      trigger-scope: --line-in;
-    }
-    .gallery-page .scroll-words :is(.flow-word, .scramble-word) {
-      animation-timeline: auto;
-      animation-range: normal;
-      animation-duration: var(--flow-time);
-      animation-delay: var(--lag, 0ms);
-      animation-trigger: --line-in play-once;
-    }
-  }
+  .exhibit-title .script > :nth-child(2),
+  .entrance-title .script > :nth-child(2) { --lag: 260ms; }
 }
+
 @media print, (forced-colors: active) {
-  :where(.entrance-page, .gallery-page) :is(.flow-word, .scramble-word) { animation: none; }
+  .flow-word { animation: none; }
 }
 
 @media (max-width: 650px) {
@@ -292,17 +221,8 @@ a.open-work:focus-visible { animation: none; opacity: 1; }
   .site-bar { min-height: 4rem; }
   .gallery-intro { min-height: 76svh; grid-template-columns: minmax(0, 1fr) 30%; gap: clamp(.6rem, 2.5vw, 1.15rem); align-content: center; }
   .exhibit-title { font-size: clamp(2.2rem, 10.3vw, 4.75rem); }
-  .intro-line { margin-top: 1.6rem; }
   .plate-initials { font-size: 1.35rem; }
-  .selected-work { min-height: 76svh; padding-block: 5rem; }
-  :root { --drawing-width: clamp(3.25rem, 14vw, 4.5rem); }
-  .viewing-room { min-height: calc(100svh - 4rem); }
-  .recovered-layout { grid-template-columns: 1fr; gap: 1.4rem; }
-  .framed-art { grid-row: 1; }
-  .image-stage { width: min(100%, 24rem); }
-  .wall-label { max-width: 30rem; padding-block-start: .6rem; }
-  .wall-label h2 { margin: .75rem 0 1rem; }
-  .wall-label .quiet-link { display: inline-flex; margin: .5rem 1.1rem 0 0; }
+  .selected-work { min-height: 76svh; }
 }
 
 .entrance-note {
@@ -315,7 +235,7 @@ a.open-work:focus-visible { animation: none; opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .loading-status {
-    animation: show-stall 0s 3.2s both;
+    animation: show-stall 0s var(--time) both;
   }
 }
 @keyframes show-stall {
@@ -348,7 +268,6 @@ a.open-work:focus-visible { animation: none; opacity: 1; }
 
 /* Selected work collection */
 .selected-work .collection {
-  max-width: 96rem;
   text-align: left;
 }
 

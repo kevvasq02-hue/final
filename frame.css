@@ -72,7 +72,8 @@
 }
 
 .entrance.art-frame,
-.selected-work.art-frame {
+.selected-work.art-frame,
+.portrait-frame {
   padding-block: calc(var(--corner) + var(--frame-inset));
 }
 
@@ -81,17 +82,14 @@
 }
 
 .portrait-frame {
-  padding-block: calc(var(--corner) + var(--frame-inset));
   min-height: 100svh;
-  box-sizing: border-box;
 }
 
-a[href], button {
+a[href] {
   text-shadow: 0 0 5px rgb(115 25 55 / 50%);
 }
 
-a[href]:hover, a[href]:focus-visible,
-button:hover, button:focus-visible {
+a[href]:hover, a[href]:focus-visible {
   text-shadow: 0 0 4px rgb(115 25 55), 0 0 10px rgb(115 25 55);
 }
 
@@ -101,19 +99,11 @@ button:hover, button:focus-visible {
 }
 
 /* Underlines keep links and detail controls identifiable on touchscreens. */
-a[href], .site-bar a[href], a.quiet-link, summary {
+a[href] {
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-summary {
-  cursor: pointer;
-  color: #461212;
-  text-shadow: 0 0 5px rgb(115 25 55 / 50%);
-}
-summary:hover, summary:focus-visible {
-  text-shadow: 0 0 4px rgb(115 25 55), 0 0 10px rgb(115 25 55);
-}
-a:focus-visible, summary:focus-visible {
+a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }

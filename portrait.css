@@ -7,10 +7,8 @@
 .artwork {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  column-gap: clamp(2rem, 6vw, 5rem);
-  row-gap: clamp(2rem, 6vw, 5rem);
+  gap: clamp(2rem, 6vw, 5rem);
   align-items: start;
-  max-width: 85rem;
 }
 
 .artwork-label {
@@ -119,8 +117,7 @@ a.hand-marker {
 .study-passes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(1.2rem, 4vw, 3.5rem);
-  row-gap: .65rem;
+  gap: .65rem clamp(1.2rem, 4vw, 3.5rem);
   margin-top: 1.6rem;
 }
 
@@ -180,7 +177,6 @@ a.hand-marker {
 
   .study-passes {
     grid-template-columns: 1fr;
-    row-gap: .65rem;
   }
 
   .study-pass + .study-pass {
